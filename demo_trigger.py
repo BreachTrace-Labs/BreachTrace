@@ -12,6 +12,7 @@ Usage:
     python demo_trigger.py azure      # Azure only
 """
 import json
+import os
 import sys
 import requests
 from datetime import datetime, timezone, timedelta
@@ -21,8 +22,10 @@ exposure_start = (datetime.now(timezone.utc) - timedelta(minutes=25)).isoformat(
 
 
 # ── AWS ────────────────────────────────────────────────────────────────────────
-AWS_KEY_ID     = "AKIAUDOTYKQPCWNJ4GXV"
-AWS_SECRET_KEY = "h0fQVJd7vaBT8xin3tsMCNX0ZBdGhf75t6zO7Y0f"
+# Never hardcode a key here. Export the experiment user's key to trace real
+# activity; the AWS documentation examples are used otherwise.
+AWS_KEY_ID     = os.getenv("EXPERIMENT_AWS_ACCESS_KEY_ID", "AKIAIOSFODNN7EXAMPLE")
+AWS_SECRET_KEY = os.getenv("EXPERIMENT_AWS_SECRET_ACCESS_KEY", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")
 
 AWS_DIFF = (
     f"+  # WARNING: do not commit credentials\n"
